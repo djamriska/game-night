@@ -1,7 +1,7 @@
 # Game Night
 
 The menu for our TV and phone party games. Each game is its own project:
-[The Way Out](https://github.com/djamriska/the-way-out), [Deep Dig](https://github.com/djamriska/deep-dig), [Summit](https://github.com/djamriska/summit), [Castle Siege](https://github.com/djamriska/castle-siege), [Panic Room](https://github.com/djamriska/panic-room), [Blind Heist](https://github.com/djamriska/blind-heist), [Handlers](https://github.com/djamriska/handlers), [The Way Out: Remastered](https://github.com/djamriska/the-way-out-remastered), [War Council](https://github.com/djamriska/war-council).
+[The Way Out](https://github.com/djamriska/the-way-out), [Deep Dig](https://github.com/djamriska/deep-dig), [Summit](https://github.com/djamriska/summit), [Castle Siege](https://github.com/djamriska/castle-siege), [Panic Room](https://github.com/djamriska/panic-room), [Blind Heist](https://github.com/djamriska/blind-heist), [Handlers](https://github.com/djamriska/handlers), [The Way Out: Remastered](https://github.com/djamriska/the-way-out-remastered), [War Council](https://github.com/djamriska/war-council), [Doodle Duel](https://github.com/djamriska/doodle-duel).
 
 ## Preview pages
 Each game has a page with screenshots, rules and who it suits, such as https://djamriska.github.io/game-night/summit.html. The menu also shows a code guests can scan to look through the games on their own phones.
