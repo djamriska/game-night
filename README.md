@@ -1,0 +1,19 @@
+# Game Night
+
+The menu for our TV and phone party games. Each game is its own project:
+[The Way Out](https://github.com/djamriska/the-way-out), [Deep Dig](https://github.com/djamriska/deep-dig), [Summit](https://github.com/djamriska/summit), [Castle Siege](https://github.com/djamriska/castle-siege), [Panic Room](https://github.com/djamriska/panic-room), [Blind Heist](https://github.com/djamriska/blind-heist), [Handlers](https://github.com/djamriska/handlers), [The Way Out: Remastered](https://github.com/djamriska/the-way-out-remastered), [War Council](https://github.com/djamriska/war-council).
+
+## On the web
+Turn on GitHub Pages in every project (Settings, then Pages, "Deploy from a branch", `main`, `/ (root)`). The menu is then at https://djamriska.github.io/game-night/
+
+## From a laptop
+```
+mkdir games && cd games
+git clone https://github.com/djamriska/game-night.git
+./game-night/get-all.sh
+python3 -m http.server 8080
+```
+Then open `http://YOUR-WIFI-ADDRESS:8080/game-night/`. On a Mac, `ipconfig getifaddr en0` shows the address. Run `get-all.sh` again any time to update.
+
+## Adding a game
+Add a line to the `GAMES` list in `index.html` and a picture to `img/`.

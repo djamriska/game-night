@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game Night</title>
+<style>
+:root{--paper:#f4f7f8;--disp:ui-rounded,"SF Pro Rounded","Avenir Next",Nunito,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}html{height:100%}body{min-height:100%;background:radial-gradient(120% 90% at 50% 0,#22343c,#0e1518 70%) fixed;color:var(--paper);font:clamp(14px,1.25vw,25px)/1.35 system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;gap:2vh;padding:2.4vh 3vw}
+h1,h2{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+header{display:flex;align-items:baseline;gap:1.5em;flex-wrap:wrap}h1{font-size:3.4em}header p{font-size:1.25em;flex:1}
+button{font:inherit;font-weight:700;border:0;background:#ffffff1c;color:var(--paper);border-radius:.9em;padding:.45em 1em;cursor:pointer}
+main{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:1.1vw;align-content:center}
+a.g{--c:#888;display:flex;flex-direction:column;background:#1a252b;color:var(--paper);text-decoration:none;border-radius:1.3em;overflow:hidden;border:.25em solid #1a252b;transition:transform .15s}
+a.g:hover,a.g:focus-visible{border-color:var(--c);transform:scale(1.025);outline:none}a.g:focus-visible{box-shadow:0 0 0 .3em #fff}
+.pic{height:19vh;background:#0b1210 center/cover}.t{padding:.45em .8em .6em;display:grid;gap:.15em}.t p{line-height:1.25}h2{font-size:1.25em}.t p{text-wrap:pretty}.m{font-weight:700;font-size:.9em;color:#ffc857}
+@media(max-width:800px){main{grid-template-columns:1fr}.pic{height:40vw}}
+@media(prefers-reduced-motion:reduce){a.g{transition:none}}
+</style></head><body>
+<header><h1>Game Night</h1><p>Pick a game. Everyone plays on their phone.</p><button id="full">Full screen</button></header>
+<main></main>
+<script>
+// To add a game: put its folder (or GitHub project) next to this one and add a line here.
+const GAMES = [
+  ['the-way-out', 'The Way Out', 'The retro original. Trivia race through dark tunnels full of bandits.', 'Trivia, about 6 minutes', '#e4572e'],
+  ['the-way-out-remastered', 'The Way Out: Remastered', 'The same race with modern graphics and meaner bandits.', 'Trivia, about 6 minutes', '#ffb84a'],
+  ['handlers', 'Handlers', 'One-word clues, secret colors. Only the handlers know which cards are yours.', 'Word game, 15 to 25 minutes', '#d8402f'],
+  ['war-council', 'War Council', 'Plot your team\'s attacks in secret, then every order is revealed at once.', 'Strategy, about 15 minutes', '#2f74d0'],
+  ['deep-dig', 'Deep Dig', 'Dwarves dig, haul, brace and raid. Get greedy and the orcs come.', 'Strategy, about 5 minutes', '#a87a12'],
+  ['summit', 'Summit', 'Climb by answering. Harder questions go higher and fall further.', 'Trivia, about 6 minutes', '#2467c0'],
+  ['castle-siege', 'Castle Siege', 'One catapult, several people in charge of it. Knock down the other castles.', 'Teamwork, about 4 minutes', '#1d8050'],
+  ['panic-room', 'Panic Room', 'The sub is flooding and your teammate has the button you need. Shout.', 'Loud, about 3 minutes', '#c43d2b'],
+  ['blind-heist', 'Blind Heist', 'Only the lookout can see the guards. Everyone else steers the thief.', 'Teamwork, about 6 minutes', '#7a4fd0'],
+];
+const main = document.querySelector('main');
+GAMES.forEach(([id, name, pitch, meta, color]) => {
+  const a = document.createElement('a'); a.className = 'g'; a.href = '../' + id + '/index.html' + location.search; a.style.setProperty('--c', color);
+  const pic = document.createElement('div'); pic.className = 'pic'; pic.style.backgroundImage = `url(img/${id}.jpg)`;
+  const t = document.createElement('div'); t.className = 't'; [['h2', name], ['p', pitch], ['p', meta]].forEach(([tag, x], i) => { const e = document.createElement(tag); e.textContent = x; if (i === 2) e.className = 'm'; t.append(e); });
+  a.append(pic, t); main.append(a);
+});
+// Arrow keys move between games, so a remote or keyboard works from the couch.
+addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 5, ArrowUp: -5 }[e.key]; if (!d) return; e.preventDefault(); const l = [...document.querySelectorAll('a.g')], i = l.indexOf(document.activeElement); l[i < 0 ? 0 : Math.max(0, Math.min(l.length - 1, i + d))].focus(); });
+document.getElementById('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+</script></body></html>
