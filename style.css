@@ -1,0 +1,7 @@
+:root{--paper:#f4f7f8;--panel:#1a252b;--gold:#ffc857;--disp:ui-rounded,"SF Pro Rounded","Avenir Next",Nunito,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}html{height:100%;background:#0e1518 radial-gradient(120% 90% at 50% 0,#22343c,#0e1518 70%) no-repeat 0 0/100% 100vh}
+body{min-height:100%;color:var(--paper);font:clamp(14px,1.25vw,25px)/1.35 system-ui,-apple-system,sans-serif}
+h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}p,li,dd{text-wrap:pretty}
+button,.btn{font:inherit;font-weight:700;border:0;background:#ffffff1c;color:var(--paper);border-radius:.9em;padding:.45em 1em;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+button:hover,.btn:hover{background:#ffffff30}:focus-visible{outline:.2em solid #fff;outline-offset:.15em}
+.go{background:#e8453c}.go:hover{background:#f35a51}
