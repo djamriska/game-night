@@ -10,9 +10,9 @@ const WAY_OUT = {
   skip: 'Nobody wants to be asked who sang what in 1987.',
   steps: [
     ['Lock your subject', 'Each player claims a subject on their phone. Your questions come from the subjects your team locked, so pick something your teammates don\'t know.'],
-    ['Run to an intersection', 'A question pops up and you have 20 seconds. Everyone can tap what they think. One player, who changes each time, locks in the answer.'],
+    ['Run to an intersection', 'A question pops up and you have 20 seconds. One player has control. Teammates can see the question and help out loud, but they can\'t answer. The next question goes to the next player.'],
     ['Right answer', 'You earn $100 and run on toward the exit.'],
-    ['Wrong answer', 'You turn down a dead end and bandits steal $150. The whole team fights them off by tapping the matching arrows. Win in 10 seconds and you grab back half.'],
+    ['Wrong answer', 'You turn down a dead end and bandits steal $150. Take turns fighting them off by tapping the matching arrows, a few hits each. Win in 12 seconds and you grab back half.'],
     ['No answer', 'The path caves in and you run back to the previous intersection.'],
   ],
   win: 'The most money wins, and everyone starts with $500. The first team out gets a $300 bonus and starts a 90-second collapse. Anyone still inside at the end loses half their money.',
@@ -20,9 +20,9 @@ const WAY_OUT = {
 };
 window.GAMES = [
   { ...WAY_OUT, id: 'the-way-out', name: 'The Way Out', card: 'The retro original. Trivia race through dark tunnels full of bandits.', extra: 'This is the original, with chunky old-school graphics. The Remastered version plays the same with modern ones.',
-    caps: ['Foxes answer while the Bats fight a bandit', 'Each team runs its own tunnel', 'Locking a subject', 'Fighting: hit the matching arrow'] },
+    caps: ['Priya takes her turn against a bandit', 'Each team runs its own tunnel', 'Locking a subject', 'Your turn to fight: hit the matching arrow'] },
   { ...WAY_OUT, id: 'the-way-out-remastered', name: 'The Way Out: Remastered', card: 'The same race with modern graphics and meaner bandits.', color: '#ffb84a', extra: 'Same rules and questions as The Way Out, with modern graphics. If the laptop struggles, play the original.',
-    caps: ['A bandit has the Bats cornered', 'The Foxes make it out', 'Answering a question', 'Fighting: hit the matching arrow'] },
+    caps: ['A bandit has the Foxes cornered', 'The Foxes make it out', 'Your turn to answer', 'Waiting for your turn, and helping out loud'] },
   { id: 'handlers', name: 'Handlers', card: 'One-word clues, secret colors. Only the handlers know which cards are yours.', color: '#d8402f',
     pitch: 'One word. One number. Find your agents before the other side does.',
     kind: 'Word game', time: '15 to 25 minutes', teams: '2 or 3 teams', people: '4 or more, any number can guess',
