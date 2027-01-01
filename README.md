@@ -6,6 +6,9 @@ The menu for our TV and phone party games. Each game is its own project:
 ## Preview pages
 Each game has a page with screenshots, rules and who it suits, such as https://djamriska.github.io/game-night/summit.html. The menu also shows a code guests can scan to look through the games on their own phones.
 
+## The relay
+Some cellular networks block the direct link between a phone and the TV. `relay.json` holds the address of a backup relay that all ten games use. To change it, replace `url` with your Metered address: `https://YOURAPP.metered.live/api/v1/turn/credentials?apiKey=YOURKEY`. Use a TURN credential's API key, never the account's Secret Key, because anyone can read this file.
+
 ## On the web
 Turn on GitHub Pages in every project (Settings, then Pages, "Deploy from a branch", `main`, `/ (root)`). The menu is then at https://djamriska.github.io/game-night/
 
