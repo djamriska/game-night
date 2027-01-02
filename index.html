@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game Night</title>
-<meta name="description" content="Ten party games for a TV and everyone's phones."><meta property="og:title" content="Game Night"><meta property="og:description" content="Ten party games. Look through them and pick one."><meta property="og:image" content="https://djamriska.github.io/game-night/img/war-council.jpg">
+<meta name="description" content="Eleven party games for a TV and everyone's phones."><meta property="og:title" content="Game Night"><meta property="og:description" content="Eleven party games. Look through them and pick one."><meta property="og:image" content="https://djamriska.github.io/game-night/img/war-council.jpg">
 <link rel="stylesheet" href="style.css">
 <style>
 body{display:flex;flex-direction:column;gap:2vh;padding:2.4vh 3vw}
@@ -23,7 +23,7 @@ const main = document.querySelector('main'), el = (t, c, x) => { const e = docum
 const small = matchMedia('(max-width:800px)'), sub = () => { document.getElementById('sub').textContent = small.matches ? 'Tap a game to see how it plays. The host starts it on the TV.' : 'Pick a game. Everyone plays on their phone.'; }; sub(); small.onchange = sub;
 GAMES.forEach(g => {
   const d = el('div', 'g'), pic = el('div', 'pic'), t = el('div', 't'), h = el('h2'), a = el('a', '', g.name), b = el('div', 'b'), play = el('a', 'btn go', 'Play');
-  d.style.setProperty('--c', g.color); pic.style.backgroundImage = `url(img/${g.id}.jpg)`; a.href = g.id + '.html' + location.search; play.href = '../' + g.id + '/index.html' + location.search; play.setAttribute('aria-label', 'Play ' + g.name);
+  d.style.setProperty('--c', g.color); pic.style.backgroundImage = `url(img/${g.id}.jpg)`; a.href = g.id + '.html' + location.search; play.href = (g.path || '../' + g.id + '/') + 'index.html' + location.search; play.setAttribute('aria-label', 'Play ' + g.name);
   h.append(a); t.append(h, el('p', '', g.card), el('p', 'm', g.kind + ', ' + g.time[0].toLowerCase() + g.time.slice(1))); const how = el('span', 'btn', 'Preview'); how.setAttribute('aria-hidden', 'true'); b.append(how, play); d.append(pic, t, b); main.append(d);
 });
 // Guests can scan this to look through the games on their own phones. Phones can't open localhost, so it's left out there.

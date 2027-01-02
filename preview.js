@@ -6,7 +6,7 @@ const big = el('dialog'); big.onclick = () => big.close();
 const shot = (k, alt, w, h) => { const b = el('button', 'shot'), i = el('img'); i.src = `img/shots/${id}-${k}.jpg`; i.alt = alt; i.width = w; i.height = h; b.append(i); b.setAttribute('aria-label', alt + '. Make it bigger'); b.onclick = () => { const z = el('img'); z.src = i.src; z.alt = alt; big.replaceChildren(z); big.showModal(); }; return b; };
 const fig = (k, label, cap, w, h) => el('figure', '', shot(k, cap, w, h), el('figcaption', '', el('b', '', label), cap));
 const facts = el('dl'); [['Type', g.kind], ['Time', g.time], ['Teams', g.teams], ['Players', g.people]].forEach(([k, v]) => facts.append(el('dt', '', k), el('dd', '', v)));
-const play = a('btn go tvonly', '../' + id + '/index.html' + location.search, 'Play this game');
+const play = a('btn go tvonly', (g.path || '../' + id + '/') + 'index.html' + location.search, 'Play this game');
 const steps = el('ol'); g.steps.forEach(([h, p]) => steps.append(el('li', '', el('h3', '', h), el('p', '', p))));
 const tips = el('ul'); g.tips.forEach(t => tips.append(el('li', '', t)));
 const sec = (h, ...k) => el('section', '', el('h3', '', h), ...k), p = x => el('p', '', x);
